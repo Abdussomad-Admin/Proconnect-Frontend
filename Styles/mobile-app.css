@@ -1,9 +1,30 @@
 /* Shared mobile refinements for the ProConnect HTML frontend. */
-* { min-width: 0; }
+/* Let controls and images keep their intrinsic size. Constrain only page
+   containers that must shrink inside the app shell. */
+.app-shell, .app-main, .app-content, .feed-layout, .feed-main,
+.main-content, .main-area, .content-area, .page-content, .content-wrapper {
+  min-width: 0;
+}
 img, video, canvas, svg { max-width: 100%; }
 body { overflow-x: clip; }
 input, select, textarea, button { max-width: 100%; }
 button, [role="button"], a.button, .btn-primary, .btn-secondary { touch-action: manipulation; }
+
+img[class*="avatar"], img[id*="avatar"], [class$="__avatar"],
+[class$="-avatar"], .avatar, .topbar-avatar-fallback { flex-shrink: 0; }
+img[class*="avatar"], img[id*="avatar"] { aspect-ratio: 1; object-fit: cover; }
+
+@media (max-width: 960px) {
+  [class$="-tabs"], .tabs {
+    flex-wrap: nowrap !important;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  [class$="-tabs"]::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+  [class$="-tabs"] > *, .tabs > * { flex: 0 0 auto; }
+}
 
 @media (max-width: 960px) {
   body { overflow-x: hidden; }
@@ -100,6 +121,8 @@ button, [role="button"], a.button, .btn-primary, .btn-secondary { touch-action: 
   .app-topbar__icons .dropdown-menu { z-index: 1300; }
   .topbar-user { min-width: 0; max-width: 142px; gap: 7px; }
   .topbar-user { min-height: 42px; cursor: pointer; touch-action: manipulation; }
+  .topbar-user img, #topbar-avatar { width: 32px; min-width: 32px; height: 32px; flex: 0 0 32px; }
+  .topbar-avatar-fallback { width: 32px; min-width: 32px; height: 32px; flex: 0 0 32px; }
   .topbar-user__text, .topbar-user > span:not(.topbar-user__avatar) { min-width: 0; overflow: hidden; }
   .topbar-user__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .topbar-user__role { display: none; }
