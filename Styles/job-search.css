@@ -376,6 +376,10 @@
 }
 
 @media (max-width: 640px) {
+  /* The page has its own focused job search below the heading. */
+  body[data-page="job-search"] .app-topbar .app-search { display: none; }
+  body[data-page="job-search"] .app-topbar__icons { margin-left: auto; }
+
   .js-search-row { flex-direction: column; }
   .js-search-btn { width: 100%; }
   .js-job-card { flex-direction: column; }
