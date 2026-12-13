@@ -380,4 +380,133 @@
   .js-search-btn { width: 100%; }
   .js-job-card { flex-direction: column; }
   .js-job-card__side { flex-direction: row-reverse; align-items: center; width: 100%; justify-content: space-between; }
+
+  .app-content {
+    gap: 16px;
+    padding: 20px 16px 36px;
+  }
+
+  .js-mode-tabs {
+    width: fit-content;
+    max-width: 100%;
+    gap: 3px;
+    padding: 4px;
+    margin: 0;
+    border: 1px solid var(--pc-border);
+    border-radius: 13px;
+    background: var(--pc-surface);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .js-mode-tabs::-webkit-scrollbar { display: none; }
+  .js-mode-tab {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .js-mode-tab.is-active { background: var(--pc-purple-light); }
+  .js-mode-tab.is-active::after { display: none; }
+
+  .js-header { margin: 2px 0 0; }
+  .js-title { font-size: clamp(25px, 7vw, 31px); line-height: 1.15; letter-spacing: -.5px; }
+  .js-subtitle { max-width: 34ch; font-size: 14px; line-height: 1.5; }
+
+  .js-search-card {
+    padding: 16px !important;
+    margin: 0;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgb(45 34 100 / 5%);
+  }
+  .js-search-row { gap: 9px; }
+  .js-search-field input { height: 46px; border-radius: 12px; }
+  .js-search-btn { min-height: 46px; border-radius: 12px; }
+  .js-popular-searches { gap: 7px; line-height: 1.4; }
+  .js-popular-searches > span { flex-basis: 100%; color: var(--pc-text-muted); }
+  .js-chip { padding: 7px 11px; border-radius: 999px; }
+
+  .js-work-tabs {
+    gap: 8px;
+    margin: 0;
+    padding: 2px 1px 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .js-work-tabs::-webkit-scrollbar { display: none; }
+  .js-work-tab {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .js-layout { gap: 16px; }
+  .js-results-toolbar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+  }
+  #results-count { font-size: 13px; font-weight: 650; white-space: nowrap; }
+  .js-results-toolbar .js-sort-select {
+    width: 100%;
+    max-width: 210px;
+    height: 42px;
+    justify-self: end;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+
+  .jm-empty {
+    margin: 0 0 18px;
+    padding: 30px 18px;
+    border: 1px dashed #d8d1f1;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fff 0%, #fbfaff 100%);
+  }
+  .jm-empty i {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    background: var(--pc-purple-light);
+    color: var(--pc-purple);
+    font-size: 26px;
+  }
+  .jm-empty p { font-size: 14px; line-height: 1.5; }
+  .jm-placeholder__sub { max-width: 28ch; margin: 5px auto 0; font-size: 13px !important; }
+
+  .js-category-strip {
+    padding: 16px;
+    margin: 0 0 16px;
+    border: 1px solid var(--pc-border);
+    border-radius: 18px;
+    background: var(--pc-surface);
+  }
+  .js-category-strip__header { align-items: center; gap: 10px; }
+  .js-category-strip__header h3 { font-size: 15px; }
+  .js-category-strip__header a { font-size: 12px; white-space: nowrap; }
+  .js-category-chips { gap: 7px; }
+  .js-category-chip { padding: 8px 11px; }
+
+  .js-filters {
+    position: static;
+    padding: 18px !important;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgb(45 34 100 / 5%);
+  }
+  .js-filters__header { margin-bottom: 16px; }
+  .js-filters__header h3 { font-size: 16px; }
+  .js-filters .ep-field { margin-bottom: 14px; }
+  .js-filters .ep-field select,
+  .js-filters .ep-field input { min-height: 46px; border-radius: 12px; }
+  .js-filters .ep-field-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .js-apply-filters-btn { min-height: 46px; border-radius: 12px; }
 }
