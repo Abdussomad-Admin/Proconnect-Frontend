@@ -319,6 +319,64 @@ function renderTopbarNavIcons() {
     .join("");
 }
 
+function renderMobileNavControls() {
+  const topbar = document.querySelector(".app-topbar");
+  const sidebar = document.querySelector(".sidebar, .app-sidebar");
+  if (!topbar || !sidebar) return;
+
+  let toggle = topbar.querySelector(".mobile-menu-toggle");
+  if (!toggle) {
+    toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "mobile-menu-toggle";
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    toggle.setAttribute("aria-controls", sidebar.id || "app-navigation");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.innerHTML = '<i class="ti ti-menu-2" aria-hidden="true"></i>';
+    topbar.insertBefore(toggle, topbar.firstChild);
+  }
+  if (!sidebar.id) sidebar.id = "app-navigation";
+
+  let backdrop = document.querySelector(".mobile-sidebar-backdrop");
+  if (!backdrop) {
+    backdrop = document.createElement("button");
+    backdrop.type = "button";
+    backdrop.className = "mobile-sidebar-backdrop";
+    backdrop.setAttribute("aria-label", "Close navigation menu");
+    backdrop.tabIndex = -1;
+    document.body.appendChild(backdrop);
+  }
+
+  const closeMenu = () => {
+    document.body.classList.remove("mobile-nav-open", "sidebar-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    toggle.innerHTML = '<i class="ti ti-menu-2" aria-hidden="true"></i>';
+  };
+  const openMenu = () => {
+    document.body.classList.add("mobile-nav-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close navigation menu");
+    toggle.innerHTML = '<i class="ti ti-x" aria-hidden="true"></i>';
+    const firstLink = sidebar.querySelector("a.sidebar-link, a.sidebar-sublink");
+    firstLink?.focus({ preventScroll: true });
+  };
+
+  toggle.addEventListener("click", () => {
+    document.body.classList.contains("mobile-nav-open") ? closeMenu() : openMenu();
+  });
+  backdrop.addEventListener("click", closeMenu);
+  sidebar.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 960) closeMenu();
+  });
+}
+
 // "Recruiter" / "Professional" label shown under the name in the topbar
 // user card, mirroring the sidebar's own role display.
 function roleLabel(role) {
@@ -433,6 +491,10 @@ function shouldForceCollapse() {
 }
 
 function applyResponsiveSidebarState() {
+  if (window.innerWidth <= 960) {
+    applySidebarCollapsedState(false);
+    return;
+  }
   applySidebarCollapsedState(shouldForceCollapse() ? true : isSidebarCollapsed());
 }
 
@@ -467,6 +529,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSidebar();
   renderTopbarNavIcons();
   renderTopbarUserInfo();
+  renderMobileNavControls();
   applyResponsiveSidebarState();
   loadNotificationBadge();
 });

@@ -1,0 +1,148 @@
+/* Shared mobile refinements for the ProConnect HTML frontend. */
+* { min-width: 0; }
+img, video, canvas, svg { max-width: 100%; }
+body { overflow-x: clip; }
+input, select, textarea, button { max-width: 100%; }
+button, [role="button"], a.button, .btn-primary, .btn-secondary { touch-action: manipulation; }
+
+@media (max-width: 960px) {
+  body { overflow-x: hidden; }
+  body.mobile-nav-open { overflow: hidden; }
+
+  .app-shell { display: block !important; width: 100%; min-height: 100dvh; }
+  .app-main { width: 100%; min-width: 0; margin-left: 0 !important; }
+
+  .sidebar,
+  .app-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0;
+    z-index: 1201 !important;
+    display: flex !important;
+    width: min(300px, 86vw) !important;
+    max-width: 86vw;
+    height: 100dvh !important;
+    min-height: 100dvh;
+    padding: 20px 16px !important;
+    align-items: stretch !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--pc-surface, #fff);
+    box-shadow: 18px 0 48px rgb(24 20 55 / 18%);
+    transform: translateX(-110%) !important;
+    visibility: hidden;
+    transition: transform .24s ease, visibility .24s ease;
+  }
+
+  body.mobile-nav-open .sidebar,
+  body.mobile-nav-open .app-sidebar { transform: translateX(0) !important; visibility: visible; }
+
+  body.sidebar-collapsed .app-shell { grid-template-columns: 1fr !important; }
+  body.sidebar-collapsed .sidebar-brand { justify-content: flex-start; padding: 0 .5rem; }
+  body.sidebar-collapsed .sidebar-brand .auth-brand__name,
+  body.sidebar-collapsed .sidebar-link__text,
+  body.sidebar-collapsed .sidebar-group__chevron,
+  body.sidebar-collapsed .sidebar-group__label,
+  body.sidebar-collapsed .sidebar-user__info { display: initial; }
+  body.sidebar-collapsed .sidebar-nav,
+  body.sidebar-collapsed .sidebar-bottom { width: 100%; }
+  body.sidebar-collapsed .sidebar-link,
+  body.sidebar-collapsed .sidebar-link--group,
+  body.sidebar-collapsed .sidebar-user { justify-content: flex-start; padding: 10px 12px; }
+  body.sidebar-collapsed .sidebar-subnav { display: none; }
+  body.sidebar-collapsed .sidebar-group.is-open .sidebar-subnav { display: flex; }
+
+  .mobile-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgb(20 18 38 / 48%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .24s ease, visibility .24s ease;
+  }
+  body.mobile-nav-open .mobile-sidebar-backdrop { opacity: 1; visibility: visible; }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--pc-border, #e4e3ef);
+    border-radius: 12px;
+    background: var(--pc-surface, #fff);
+    color: var(--pc-text-primary, #1a1a2e);
+    font-size: 20px;
+    box-shadow: 0 2px 8px rgb(28 24 61 / 6%);
+  }
+
+  .app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+    display: flex;
+    min-width: 0;
+    height: auto;
+    min-height: 64px;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .app-search { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; }
+  .app-search input { min-width: 0; width: 100%; }
+  .app-topbar__icons { flex: 0 1 auto; min-width: 0; gap: 8px; }
+  .topbar-user { min-width: 0; max-width: 142px; gap: 7px; }
+  .topbar-user__text, .topbar-user > span:not(.topbar-user__avatar) { min-width: 0; overflow: hidden; }
+  .topbar-user__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-user__role { display: none; }
+
+  .main-content, .main-area, .content-area { width: 100%; min-width: 0; }
+  .ad-main { width: 100%; min-width: 0; }
+  .ad-content, .ad-main-content, .page-content { padding-left: clamp(14px, 3vw, 24px); padding-right: clamp(14px, 3vw, 24px); }
+}
+
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-size: 15px; }
+  .main-content, .main-area, .content-area, .page-content, .content-wrapper { padding: 16px !important; }
+  .page-heading, .page-header, .section-header { align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .page-heading h1, .page-header h1, h1 { font-size: clamp(22px, 6vw, 30px); line-height: 1.2; overflow-wrap: anywhere; }
+  .page-heading p, .page-header p { font-size: 14px; line-height: 1.5; }
+  .card, .panel, .content-card, .stat-card, .feature-card { max-width: 100%; }
+  .form-row, .form-grid, .filters-row, .search-row { grid-template-columns: minmax(0, 1fr) !important; flex-wrap: wrap; }
+  .form-group, .field, .form-field { width: 100%; min-width: 0; }
+  input:not([type=checkbox]):not([type=radio]), select, textarea { width: 100%; min-height: 44px; font-size: 16px; }
+  textarea { min-height: 110px; }
+  button, .button, .btn-primary, .btn-secondary, .btn-outline { min-height: 44px; }
+  .table-wrap, .table-responsive, .data-table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { min-width: 620px; }
+  .modal, .dialog, .modal-content { width: min(100% - 24px, 560px); max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  .toast-container { width: calc(100% - 24px); left: 12px; right: 12px; }
+  .toast { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 420px) {
+  .app-topbar { gap: 8px; padding: 9px 10px; }
+  .mobile-menu-toggle { flex-basis: 40px; width: 40px; height: 40px; }
+  .app-search { padding: 0 9px; }
+  .app-search input { font-size: 14px; }
+  .app-topbar__icons { gap: 6px; }
+  .topbar-user { max-width: 112px; }
+  .main-content, .main-area, .content-area, .page-content, .content-wrapper { padding: 12px !important; }
+  .card, .panel, .content-card { padding: 14px !important; }
+  .toolbar, .action-row, .button-row { align-items: stretch; flex-direction: column; }
+  .toolbar > *, .action-row > *, .button-row > * { width: 100%; }
+}
+
+@media (min-width: 961px) {
+  .mobile-menu-toggle, .mobile-sidebar-backdrop { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
