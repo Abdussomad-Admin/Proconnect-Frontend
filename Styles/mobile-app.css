@@ -116,6 +116,11 @@ img[class*="avatar"], img[id*="avatar"] { aspect-ratio: 1; object-fit: cover; }
   }
   .app-search { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; }
   .app-search input { min-width: 0; width: 100%; }
+  .app-search:focus-within {
+    border-color: var(--pc-purple, #5b3fe0);
+    box-shadow: 0 0 0 3px rgb(91 63 224 / 14%);
+  }
+  .app-search input:focus-visible { outline: none; }
   .app-topbar__icons { flex: 0 1 auto; min-width: 0; gap: 8px; }
   .app-topbar__icons { position: relative; }
   .app-topbar__icons .dropdown-menu { z-index: 1300; }
