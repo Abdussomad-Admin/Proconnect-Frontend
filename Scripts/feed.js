@@ -123,16 +123,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    const toggle = document.getElementById("topbar-user-toggle");
-    const dropdown = document.getElementById("topbar-dropdown");
-    if (toggle && dropdown) {
-      toggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        dropdown.classList.toggle("is-open");
-      });
-      document.addEventListener("click", () => dropdown.classList.remove("is-open"));
-    }
-
     const logoutBtn = document.getElementById("topbar-logout");
     if (logoutBtn) {
       logoutBtn.addEventListener("click", () => {

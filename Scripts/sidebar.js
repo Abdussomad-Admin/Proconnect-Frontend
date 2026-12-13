@@ -443,11 +443,28 @@ function renderTopbarUserInfo() {
   const dropdown = document.getElementById("topbar-dropdown");
   if (toggle && dropdown && !toggle.dataset.wiredBySidebarJs) {
     toggle.dataset.wiredBySidebarJs = "true";
+    toggle.setAttribute("role", "button");
+    toggle.setAttribute("tabindex", "0");
+    toggle.setAttribute("aria-haspopup", "menu");
+    toggle.setAttribute("aria-expanded", "false");
+    const setDropdownOpen = (isOpen) => {
+      dropdown.classList.toggle("is-open", isOpen);
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    };
     toggle.addEventListener("click", (e) => {
       e.stopPropagation();
-      dropdown.classList.toggle("is-open");
+      setDropdownOpen(!dropdown.classList.contains("is-open"));
     });
-    document.addEventListener("click", () => dropdown.classList.remove("is-open"));
+    toggle.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setDropdownOpen(!dropdown.classList.contains("is-open"));
+      } else if (e.key === "Escape") {
+        setDropdownOpen(false);
+      }
+    });
+    dropdown.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", () => setDropdownOpen(false));
   }
 
   const logoutBtn = document.getElementById("topbar-logout");

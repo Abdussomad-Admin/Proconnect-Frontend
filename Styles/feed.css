@@ -950,3 +950,46 @@
     height: 160px;
   }
 }
+
+@media (max-width: 500px) {
+  .composer-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .composer-actions {
+    display: grid;
+    grid-template-columns: 40px 40px minmax(0, 1fr);
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .composer-action-btn {
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .composer-action-btn span { display: none; }
+  .composer-action-btn i { font-size: 19px; }
+
+  .composer-visibility {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .composer-post-btn {
+    min-width: 64px;
+    height: 40px;
+    padding: 0 12px;
+  }
+}

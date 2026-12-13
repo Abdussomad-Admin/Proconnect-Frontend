@@ -128,7 +128,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ---------------- Dropdowns ----------------
 
   function setupDropdowns(profile) {
-    wireDropdown("topbar-user-toggle", "topbar-dropdown");
     wireDropdown("banner-more-toggle", "banner-more-dropdown");
 
     document.addEventListener("click", (e) => {

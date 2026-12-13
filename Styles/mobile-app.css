@@ -96,7 +96,10 @@ button, [role="button"], a.button, .btn-primary, .btn-secondary { touch-action: 
   .app-search { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; }
   .app-search input { min-width: 0; width: 100%; }
   .app-topbar__icons { flex: 0 1 auto; min-width: 0; gap: 8px; }
+  .app-topbar__icons { position: relative; }
+  .app-topbar__icons .dropdown-menu { z-index: 1300; }
   .topbar-user { min-width: 0; max-width: 142px; gap: 7px; }
+  .topbar-user { min-height: 42px; cursor: pointer; touch-action: manipulation; }
   .topbar-user__text, .topbar-user > span:not(.topbar-user__avatar) { min-width: 0; overflow: hidden; }
   .topbar-user__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .topbar-user__role { display: none; }
